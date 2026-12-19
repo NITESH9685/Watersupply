@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JalDhara - Online Water Supply</title>
+  <meta name="description" content="Order drinking water jars and tankers online. Delivery within 60 minutes.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header" id="top">
+    <a href="#home" class="logo"><img src="images/logo.svg" alt="" width="32" height="32">JalDhara</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav id="nav">
+      <a href="#plans">Plans</a>
+      <a href="#how">How it works</a>
+      <a href="#order">Order</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1>Clean water, straight to your door.</h1>
+      <p>Order a jar for the kitchen or a tanker for the whole building. We deliver within 60 minutes, every day.</p>
+      <div class="hero-actions">
+        <a href="#order" class="btn btn-accent">Order now</a>
+        <a href="#plans" class="btn btn-ghost">See prices</a>
+      </div>
+      <p class="hero-note">Free delivery on orders above &#8377;300</p>
+    </div>
+    <img class="hero-img" src="images/hero.svg" alt="A drop of water falling into a glass" onerror="this.onerror=null;this.src='images/hero.svg'">
+  </section>
+
+  <section id="plans" class="section">
+    <h2>Choose what you need</h2>
+    <div class="plans">
+      <article class="plan">
+        <img class="contain" src="images/jar-photo.jpg" alt="20 litre packaged drinking water jar" loading="lazy" onerror="this.onerror=null;this.src='images/jar.svg'">
+        <h3>Water Jar</h3>
+        <p class="size">20 litres &middot; for homes and offices</p>
+        <p class="price">&#8377;40</p>
+        <button class="btn btn-dark" data-plan="jar">Choose jar</button>
+      </article>
+      <article class="plan">
+        <img src="images/tanker-photo.jpg" alt="Potable water tanker truck" loading="lazy" onerror="this.onerror=null;this.src='images/tanker-small.svg'">
+        <h3>Small Tanker</h3>
+        <p class="size">1000 litres &middot; for houses</p>
+        <p class="price">&#8377;350</p>
+        <button class="btn btn-dark" data-plan="small">Choose tanker</button>
+      </article>
+      <article class="plan">
+        <img src="images/tanker-photo.jpg" alt="Large potable water tanker truck" loading="lazy" onerror="this.onerror=null;this.src='images/tanker-big.svg'">
+        <h3>Large Tanker</h3>
+        <p class="size">5000 litres &middot; for buildings</p>
+        <p class="price">&#8377;1500</p>
+        <button class="btn btn-dark" data-plan="large">Choose tanker</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="how" class="section how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>1. Pick your water</strong><span>Select a jar or tanker and the quantity.</span></li>
+      <li><strong>2. Add your address</strong><span>Tell us where and when you want it.</span></li>
+      <li><strong>3. We deliver</strong><span>Our driver arrives within 60 minutes and you pay on delivery.</span></li>
+    </ol>
+  </section>
+
+  <section class="section about">
+    <img class="about-img" src="images/gallery-glass.svg" alt="Splashes of clean water" loading="lazy" onerror="this.onerror=null;this.src='images/hero.svg'">
+    <div class="about-text">
+      <h2>Why JalDhara?</h2>
+      <p>Our water is tested and filtered, and every delivery arrives in a clean tanker or a sealed jar.</p>
+      <ul>
+        <li>Delivery within 60 minutes</li>
+        <li>Fixed prices, no hidden charges</li>
+        <li>Service every day, 6 AM to 9 PM</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="order" class="section order-section">
+    <h2>Place your water order</h2>
+    <div class="order-grid">
+      <form id="orderForm" novalidate>
+        <label for="name">Your name</label>
+        <input type="text" id="name" autocomplete="name" placeholder="e.g. Rahul Sharma">
+        <small class="err" id="nameErr"></small>
+
+        <label for="phone">Mobile number</label>
+        <input type="tel" id="phone" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit number">
+        <small class="err" id="phoneErr"></small>
+
+        <label for="address">Address</label>
+        <textarea id="address" rows="2" autocomplete="street-address" placeholder="House no., street, landmark"></textarea>
+        <small class="err" id="addressErr"></small>
+
+        <label for="type">Water type</label>
+        <select id="type">
+          <option value="jar">Water Jar (20 L) - &#8377;40</option>
+          <option value="small">Small Tanker (1000 L) - &#8377;350</option>
+          <option value="large">Large Tanker (5000 L) - &#8377;1500</option>
+        </select>
+
+        <label for="qty">Quantity</label>
+        <div class="stepper">
+          <button type="button" id="minus" aria-label="Decrease quantity">&minus;</button>
+          <input type="number" id="qty" value="1" min="1" max="50">
+          <button type="button" id="plus" aria-label="Increase quantity">+</button>
+        </div>
+
+        <label for="slot">Delivery time</label>
+        <select id="slot">
+          <option>As soon as possible (within 60 min)</option>
+          <option>Morning (8 AM - 12 PM)</option>
+          <option>Afternoon (12 PM - 4 PM)</option>
+          <option>Evening (4 PM - 9 PM)</option>
+        </select>
+
+        <fieldset>
+          <legend>Payment</legend>
+          <label class="radio"><input type="radio" name="pay" value="Cash on delivery" checked> Cash on delivery</label>
+          <label class="radio"><input type="radio" name="pay" value="UPI on delivery"> UPI on delivery</label>
+        </fieldset>
+
+        <button type="submit" class="btn btn-dark btn-full">Confirm order</button>
+      </form>
+
+      <aside>
+        <div class="summary">
+          <h3>Order summary</h3>
+          <p class="row"><span id="sumItem">Water Jar x 1</span><span id="sumSub">&#8377;40</span></p>
+          <p class="row"><span>Delivery</span><span id="sumFee">&#8377;20</span></p>
+          <p class="row total"><span>Total</span><span id="total">&#8377;60</span></p>
+          <p class="hint" id="feeHint"></p>
+        </div>
+        <div class="summary">
+          <h3>Your recent orders</h3>
+          <ul id="orderList" class="orders"></ul>
+          <button type="button" class="link-btn" id="clearOrders" hidden>Clear history</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="gallery" class="section gallery">
+    <h2>Fresh, clean, pure</h2>
+    <div class="gallery-grid">
+      <figure><img class="contain" src="images/jar-photo.jpg" alt="Sealed 20 litre jars" loading="lazy"><figcaption>Sealed 20 litre jars</figcaption></figure>
+      <figure><img src="images/tanker-photo.jpg" alt="Clean tankers" loading="lazy"><figcaption>Clean tankers</figcaption></figure>
+      <figure><img src="images/gallery-glass.svg" alt="Pure to drink" loading="lazy"><figcaption>Pure to drink</figcaption></figure>
+      <figure><img src="images/gallery-tap.svg" alt="Straight to your tap" loading="lazy"><figcaption>Straight to your tap</figcaption></figure>
+      <figure><img src="images/gallery-filter.svg" alt="Tested and filtered" loading="lazy"><figcaption>Tested and filtered</figcaption></figure>
+      <figure><img src="images/gallery-hills.svg" alt="Fresh and clear" loading="lazy"><figcaption>Fresh and clear</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="faq" class="section faq">
+    <h2>Questions people ask</h2>
+    <details><summary>How fast is delivery?</summary><p>Most orders arrive within 60 minutes. If you pick a time slot, we arrive during that slot.</p></details>
+    <details><summary>Is the water safe to drink?</summary><p>Jar water is filtered and sealed. Tanker water is meant for household use; please filter it before drinking.</p></details>
+    <details><summary>How do I pay?</summary><p>You pay the driver when the water arrives, in cash or by UPI.</p></details>
+    <details><summary>Which areas do you serve?</summary><p>We currently deliver within Indore. Call us if you are unsure about your area.</p></details>
+  </section>
+  </main>
+
+  <footer id="contact" class="footer">
+    <p class="footer-brand">JalDhara</p>
+    <p>Call us: <a href="tel:+919876543210">+91 98765 43210</a></p>
+    <p>Indore, Madhya Pradesh</p>
+    <p>&copy; 2026 JalDhara Water Supply</p>
+    
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <a href="#top" class="to-top" id="toTop" aria-label="Back to top">&uarr;</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
